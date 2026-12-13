@@ -1,0 +1,22 @@
+{
+  "name": "security-scanner-backend",
+  "version": "1.0.0",
+  "description": "Express API and Semgrep/AI security scanning worker",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js",
+    "db:init": "node db/init.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.2",
+    "pg": "^8.13.3",
+    "zod": "^3.24.2"
+  }
+}

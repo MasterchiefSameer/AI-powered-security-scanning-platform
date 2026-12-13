@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Next.js
+frontend/.next/
+frontend/out/
+
+# Temp scan / upload artifacts
+backend/tmp/
+backend/uploads/
+*.log
+
+#Prompts
+prompts/*.md
+
+# .agents
+.agents/*
