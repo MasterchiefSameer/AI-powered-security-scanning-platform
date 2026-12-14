@@ -1,0 +1,10 @@
+{
+  "name": "sample-vulnerable-app",
+  "version": "1.0.0",
+  "description": "Intentionally vulnerable Node.js Express app for CodeGuard E2E Semgrep & AI testing",
+  "main": "server.js",
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.3"
+  }
+}
