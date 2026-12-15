@@ -169,8 +169,8 @@ function ScanResultsContent() {
 
       {/* Findings Table */}
       {scan.status === 'Completed' && (
-        <section className="rounded-lg border border-slate-200 bg-white">
-          <div className="flex flex-col gap-3 border-b border-slate-200 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xs">
+          <div className="flex flex-col gap-3 border-b border-slate-200 bg-slate-50/70 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
             <h2 className="text-base font-semibold text-slate-900">Detected Findings</h2>
             <div className="flex flex-wrap items-center gap-3">
               <select
@@ -208,7 +208,7 @@ function ScanResultsContent() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-slate-200 bg-slate-50 text-xs font-medium text-slate-600">
+                <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">
                   <tr>
                     <th className="px-6 py-3">Severity</th>
                     <th className="px-6 py-3">Title</th>

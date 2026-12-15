@@ -83,6 +83,18 @@ test('Express API + PostgreSQL roundtrip (health, projects, dashboard stats)', a
     const statsBody = await statsRes.json();
     assert.ok(typeof statsBody.totals.projects === 'number');
     assert.ok('Error' in statsBody.severity_breakdown);
+
+    const delRes = await fetch(`${baseUrl}/api/projects/${createdProjectId}`, {
+      method: 'DELETE',
+    });
+    assert.equal(delRes.status, 200);
+    const delBody = await delRes.json();
+    assert.equal(delBody.deleted, true);
+    assert.equal(delBody.id, createdProjectId);
+
+    const afterDelRes = await fetch(`${baseUrl}/api/projects/${createdProjectId}`);
+    assert.equal(afterDelRes.status, 404);
+    createdProjectId = null;
   } finally {
     if (createdProjectId) {
       await pool.query('DELETE FROM projects WHERE id = $1', [createdProjectId]).catch(() => {});

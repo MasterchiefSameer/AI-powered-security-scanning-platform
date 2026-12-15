@@ -62,9 +62,9 @@ export default function FindingDetailDrawer({ finding, onClose, onStatusUpdated 
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/40 backdrop-blur-[1px]">
+    <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/50 backdrop-blur-[1px]">
       <div
-        className="flex h-full w-full max-w-3xl flex-col bg-white shadow-2xl"
+        className="flex h-full w-full max-w-3xl flex-col bg-white text-slate-900 shadow-2xl"
         role="dialog"
         aria-modal="true"
         aria-label="Finding details"

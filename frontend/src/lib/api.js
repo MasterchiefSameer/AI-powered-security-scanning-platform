@@ -42,6 +42,12 @@ export function getProject(projectId) {
   return apiFetch(`/api/projects/${projectId}`);
 }
 
+export function deleteProject(projectId) {
+  return apiFetch(`/api/projects/${projectId}`, {
+    method: 'DELETE',
+  });
+}
+
 export function uploadProjectScan(projectId, file) {
   const formData = new FormData();
   formData.append('file', file);

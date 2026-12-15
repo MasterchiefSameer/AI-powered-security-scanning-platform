@@ -85,4 +85,21 @@ router.get(
   })
 );
 
+router.delete(
+  '/:id',
+  asyncHandler(async (req, res) => {
+    const projectId = parseIdParam(req.params.id, 'project ID');
+    const { rows } = await pool.query(
+      'DELETE FROM projects WHERE id = $1 RETURNING id',
+      [projectId]
+    );
+
+    if (rows.length === 0) {
+      throw new HttpError(404, 'Project not found');
+    }
+
+    res.json({ deleted: true, id: rows[0].id });
+  })
+);
+
 export default router;

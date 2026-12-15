@@ -97,6 +97,7 @@ test('normalizeSeverity, normalizeRelativePath, and parseIdParam handle edge cas
   assert.equal(normalizeSeverity('WARNING'), 'Warning');
   assert.equal(normalizeSeverity('unknown'), 'Info');
   assert.equal(normalizeRelativePath('/a/b', '/a/b/c/d.js'), 'c/d.js');
+  assert.equal(normalizeRelativePath('C:\\tmp\\extract', '/src/app/index.js', '/src'), 'app/index.js');
   assert.equal(parseIdParam('42'), 42);
   assert.throws(() => parseIdParam('0'), HttpError);
   assert.throws(() => parseIdParam('abc'), HttpError);

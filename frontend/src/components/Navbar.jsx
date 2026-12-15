@@ -12,14 +12,21 @@ export default function Navbar() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
+    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white shadow-2xs">
+      <div className="mx-auto flex h-15 max-w-6xl items-center justify-between px-4 sm:px-6">
         <div className="flex items-center gap-8">
           <Link href="/" className="flex items-center gap-2.5 text-slate-900">
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-blue-700 text-xs font-bold text-white">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-blue-700 text-xs font-bold tracking-tight text-white shadow-xs">
               CG
             </span>
-            <span className="text-sm font-semibold tracking-tight">CodeGuard</span>
+            <div className="flex flex-col">
+              <span className="text-sm font-semibold leading-tight tracking-tight text-slate-900">
+                CodeGuard
+              </span>
+              <span className="text-[11px] leading-tight text-slate-500">
+                Security Workbench
+              </span>
+            </div>
           </Link>
 
           <nav className="flex items-center gap-1" aria-label="Main navigation">
@@ -45,9 +52,12 @@ export default function Navbar() {
           </nav>
         </div>
 
-        <span className="hidden text-xs text-slate-500 sm:inline">
-          Semgrep + AI Security Workbench
-        </span>
+        <Link
+          href="/projects"
+          className="rounded-md bg-blue-700 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-blue-800"
+        >
+          New Scan
+        </Link>
       </div>
     </header>
   );

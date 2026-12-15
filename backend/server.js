@@ -23,7 +23,7 @@ app.use(express.json({ limit: '1mb' }));
 app.get('/api/health', async (_req, res) => {
   try {
     await pool.query('SELECT 1');
-    res.json({ status: 'ok', db: 'connected' });
+    res.status(200).json({ status: 'ok', db: 'connected' });
   } catch (err) {
     res.status(503).json({
       status: 'degraded',

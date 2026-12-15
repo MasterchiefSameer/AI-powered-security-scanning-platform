@@ -129,7 +129,7 @@ test('generateAiInsight retries HTTP 429 with backoff and succeeds on third atte
   assert.equal(calls, 3);
   assert.deepEqual(delays, [10, 20]);
   assert.equal(result.explanation, 'Explained');
-  assert.equal(result.model_used, 'gemini:gemini-2.5-flash');
+  assert.equal(result.model_used, 'gemini:gemini-3.5-flash-lite');
 });
 
 test('generateAiInsight returns 503 when 429 retries are exhausted or request aborts', async () => {

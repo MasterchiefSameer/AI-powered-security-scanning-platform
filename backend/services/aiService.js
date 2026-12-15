@@ -54,6 +54,25 @@ export function buildAiPrompt(finding) {
   ].join('\n');
 }
 
+async function readErrorDetail(res) {
+  try {
+    if (typeof res.text === 'function') {
+      const body = await res.text();
+      if (!body) return '';
+      try {
+        const parsed = JSON.parse(body);
+        const msg = parsed?.error?.message || parsed?.message;
+        return msg ? `: ${String(msg).slice(0, 300)}` : `: ${body.slice(0, 300)}`;
+      } catch {
+        return `: ${body.slice(0, 300)}`;
+      }
+    }
+  } catch {
+    // Ignore body read failures on error responses
+  }
+  return '';
+}
+
 async function callGemini({ prompt, apiKey, model, fetchImpl, signal }) {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
   const res = await fetchImpl(url, {
@@ -70,7 +89,8 @@ async function callGemini({ prompt, apiKey, model, fetchImpl, signal }) {
   });
 
   if (!res.ok) {
-    const err = new Error(`Gemini API HTTP ${res.status}`);
+    const detail = await readErrorDetail(res);
+    const err = new Error(`Gemini API HTTP ${res.status}${detail}`);
     err.httpStatus = res.status;
     throw err;
   }
@@ -99,7 +119,8 @@ async function callOpenRouter({ prompt, apiKey, model, fetchImpl, signal }) {
   });
 
   if (!res.ok) {
-    const err = new Error(`OpenRouter API HTTP ${res.status}`);
+    const detail = await readErrorDetail(res);
+    const err = new Error(`OpenRouter API HTTP ${res.status}${detail}`);
     err.httpStatus = res.status;
     throw err;
   }
@@ -117,7 +138,7 @@ function resolveProviderConfig(env = process.env) {
     return {
       provider: 'gemini',
       apiKey: env.GEMINI_API_KEY,
-      model: env.AI_MODEL || 'gemini-2.5-flash',
+      model: env.AI_MODEL || 'gemini-3.5-flash-lite',
     };
   }
   if (env.OPENROUTER_API_KEY) {
